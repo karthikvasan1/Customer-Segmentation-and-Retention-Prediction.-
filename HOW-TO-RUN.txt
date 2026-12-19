@@ -1,0 +1,25 @@
+Customer Intelligence & Retention Analytics
+
+Run the app on your computer
+1. Install Bun (https://bun.sh) or Node.js 20+.
+2. In this folder run:   bun install      (or: npm install)
+3. Then run:             bun run dev      (or: npm run dev)
+4. Open the address it prints (usually http://localhost:8080).
+
+Run the checks:          bunx vitest run
+
+What is where
+- src/routes/            the five pages (overview, customer groups, churn model, predict, score a file)
+- src/lib/churn.ts       runs the trained churn model and picks the risk level and action
+- src/lib/sales-file.ts  cleans a sales file and builds each customer's numbers
+- src/data/              the trained model and the dashboard figures
+- notebook/              your original notebook, the script that re-trains the model
+                         and writes src/data, and a small sample sales file
+
+Note: the "Try the sample file" button loads the sample from Lovable's hosting,
+so on your own computer use "Upload a CSV file" with notebook/sample-sales.csv instead.
+
+Re-train the model (optional)
+  pip install pandas scikit-learn xgboost openpyxl
+  Download online_retail_II.xlsx from https://archive.ics.uci.edu/dataset/502/online+retail+ii
+  Save all its sheets as raw.pkl with pandas, then run notebook/train_and_export_model.py
